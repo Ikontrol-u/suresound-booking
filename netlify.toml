@@ -2,6 +2,11 @@
   publish = "."
 
 [[redirects]]
+  from = "/demo"
+  to = "/demo.html"
+  status = 200
+
+[[redirects]]
   from = "/privacy"
   to = "/privacy.html"
   status = 200
@@ -44,6 +49,12 @@
   for = "/dashboard*"
   [headers.values]
     Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/demo*"
+  [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-cache"
 

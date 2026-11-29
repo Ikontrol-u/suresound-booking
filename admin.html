@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Website admin · Sure Sound</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#140a2e">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Site admin">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;1,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#140a2e;--violet:#4b22d8;--magenta:#c936d9;--gold:#f3cf7a;--soft:rgba(255,255,255,.72);--faint:rgba(255,255,255,.14);
+    --card:rgba(255,255,255,.06);--field:rgba(255,255,255,.08);--err:#ff8fa3;--ok:#7fe3b8;--grad:linear-gradient(135deg,var(--violet),var(--magenta))}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.5 Inter,system-ui,sans-serif;color:#fff;min-height:100vh;
+    background:radial-gradient(900px 600px at 0% 0%,rgba(75,34,216,.7),transparent 60%),radial-gradient(800px 600px at 100% 20%,rgba(201,54,217,.5),transparent 60%),var(--bg);background-attachment:fixed}
+  .wrap{max-width:820px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(60px + env(safe-area-inset-bottom))}
+  h1,h2{font-family:Montserrat,sans-serif;margin:0}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .brand b{display:block;white-space:nowrap;font:900 italic 20px Montserrat,sans-serif;letter-spacing:.5px}
+  .brand span{font:700 11px Montserrat,sans-serif;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+  .card{background:rgba(20,10,46,.7);border:1px solid var(--faint);border-radius:22px;padding:20px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin-bottom:16px}
+  .card h2{font-size:19px;font-weight:800;margin-bottom:4px}
+  .muted{color:var(--soft);font-size:14px;margin:0 0 14px}
+  label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+  label small{font-weight:400;color:var(--soft)}
+  input[type=text],input[type=url],input[type=tel],input[type=password],textarea{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid transparent;background:var(--field);color:#fff;font:16px Inter,sans-serif;outline:none}
+  input::placeholder,textarea::placeholder{color:rgba(255,255,255,.38)}
+  input:focus,textarea:focus{border-color:var(--gold)}
+  textarea{min-height:120px;resize:vertical}
+  .f{margin-bottom:14px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:560px){.row{grid-template-columns:1fr;gap:0}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:14px;border:0;cursor:pointer;font:800 15px Montserrat,sans-serif;color:#fff;text-decoration:none;background:var(--grad);box-shadow:0 10px 24px rgba(201,54,217,.35)}
+  .btn:disabled{opacity:.55;cursor:wait}
+  .btn.ghost{background:rgba(255,255,255,.08);border:1px solid var(--faint);box-shadow:none;font-weight:700}
+  .btn.small{padding:9px 14px;font-size:13px;border-radius:11px}
+  .btn.full{width:100%}
+  .btn:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .tabs{display:flex;gap:8px;margin-bottom:16px}
+  .tabs button{flex:1;padding:12px;border-radius:14px;border:1px solid var(--faint);background:rgba(255,255,255,.05);color:var(--soft);font:700 14px Montserrat,sans-serif;cursor:pointer}
+  .tabs button[aria-selected=true]{background:var(--grad);color:#fff;border-color:transparent}
+  .drop{border:2px dashed rgba(255,255,255,.25);border-radius:18px;padding:26px 16px;text-align:center;cursor:pointer;transition:.15s;background:rgba(255,255,255,.03)}
+  .drop:hover,.drop.over{border-color:var(--gold);background:rgba(243,207,122,.07)}
+  .drop b{display:block;font:800 17px Montserrat,sans-serif;margin:6px 0 2px}
+  .drop span{color:var(--soft);font-size:13.5px}
+  .drop .big{font-size:34px}
+  .or{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px;margin:16px 0}
+  .or::before,.or::after{content:"";flex:1;height:1px;background:var(--faint)}
+  .yt{display:flex;gap:8px}
+  .yt input{flex:1}
+  .queue{margin-top:12px;display:grid;gap:6px}
+  .queue div{font-size:13.5px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.05)}
+  .queue .done{color:var(--ok)}.queue .bad{color:var(--err)}
+  .bar{height:4px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;width:30%;background:var(--gold);animation:slide 1.2s ease-in-out infinite}
+  @keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+  .items{display:grid;gap:10px;margin-top:4px}
+  .item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--faint)}
+  .thumb{width:64px;height:64px;border-radius:12px;background:var(--grad) center/cover no-repeat;display:grid;place-items:center;font-size:22px;position:relative;overflow:hidden}
+  .thumb em{position:absolute;left:4px;bottom:4px;font:700 10px Inter,sans-serif;font-style:normal;background:rgba(0,0,0,.6);padding:2px 6px;border-radius:6px}
+  .item input{padding:10px 12px;font-size:15px;min-width:0}
+  .item .meta{font-size:12px;color:var(--soft);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ctrls{display:flex;flex-direction:column;gap:4px}
+  .ctrls button{width:36px;height:30px;border-radius:9px;border:1px solid var(--faint);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-size:14px}
+  .ctrls button:disabled{opacity:.3;cursor:default}
+  .ctrls .rm{color:var(--err)}
+  .empty{text-align:center;color:var(--soft);padding:22px 10px}
+  .sticky{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));margin-top:14px;z-index:5}
+  .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;max-width:min(92vw,460px);padding:13px 18px;border-radius:14px;background:#1f9d55;color:#fff;font-weight:600;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+  .toast.err{background:#c53030}
+  .toast[hidden]{display:none}
+  .hint{font-size:12.5px;color:var(--soft);margin-top:4px}
+  .links{display:flex;flex-wrap:wrap;gap:8px}
+  .signin{max-width:460px;margin:8vh auto 0}
+  .signin ol{color:var(--soft);padding-left:20px;margin:0 0 16px}
+  .err-text{color:#ffb3c1;font-weight:600;font-size:14px;margin-top:10px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><b>SURE SOUND</b><span>Website admin</span></div>
+    <div class="links" id="topLinks" hidden>
+      <a class="btn ghost small" href="/" target="_blank" rel="noopener">View website ↗</a>
+      <button class="btn ghost small" type="button" id="signOut">Sign out</button>
+    </div>
+  </div>
+
+  <!-- Sign in -->
+  <div class="card signin" id="signin" hidden>
+    <h2>Sign in</h2>
+    <p class="muted">Use your private dashboard link. You only need to do this once on each phone or computer.</p>
+    <ol>
+      <li>Open your Sure Sound dashboard link.</li>
+      <li>Copy the whole link from the address bar (or from your notes).</li>
+      <li>Paste it below.</li>
+    </ol>
+    <form id="signinForm">
+      <div class="f"><label for="keyIn">Your dashboard link</label><input type="password" id="keyIn" autocomplete="off" spellcheck="false" placeholder="https://suresoundentertainment.netlify.app/dashboard?k=…"></div>
+      <button class="btn full" id="signinBtn" type="submit">Sign in</button>
+      <div class="err-text" id="signinErr" hidden></div>
+    </form>
+  </div>
+
+  <!-- Admin -->
+  <div id="admin" hidden>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabMedia" aria-selected="true" aria-controls="paneMedia">📸 Photos &amp; videos</button>
+      <button type="button" role="tab" id="tabLinks" aria-selected="false" aria-controls="paneLinks">🔗 Links &amp; text</button>
+    </div>
+
+    <div id="paneMedia" role="tabpanel" aria-labelledby="tabMedia">
+      <div class="card">
+        <h2>Add photos &amp; videos</h2>
+        <p class="muted">They show in the gallery on your website and your booking page. Up to 30 in total.</p>
+        <div class="f"><label for="cap">Caption <small>(optional, used for everything you add now)</small></label><input type="text" id="cap" maxlength="120" placeholder="e.g. Wedding at The Barn, Sittingbourne"></div>
+        <label class="drop" id="drop" for="file">
+          <div class="big" aria-hidden="true">⬆️</div>
+          <b>Choose photos or videos</b>
+          <span>Photos (JPEG, PNG) or videos (MP4, MOV) up to 25 MB each. You can pick several.</span>
+        </label>
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/gif,image/*,video/mp4,video/quicktime,video/webm" multiple hidden>
+        <div class="or">or add a YouTube video</div>
+        <form class="yt" id="ytForm">
+          <input type="url" id="ytUrl" placeholder="Paste a YouTube link" aria-label="YouTube link">
+          <button class="btn" type="submit" id="ytBtn">Add</button>
+        </form>
+        <p class="hint">Longer videos work best on YouTube (they can be “Unlisted”).</p>
+        <div class="queue" id="queue"></div>
+      </div>
+
+      <div class="card">
+        <h2>Your gallery</h2>
+        <p class="muted">Change captions and the order (the first one shows biggest on the website), then save.</p>
+        <div class="items" id="items"><div class="empty">Loading…</div></div>
+        <div class="sticky" id="saveWrap" hidden><button class="btn full" type="button" id="saveOrder">Save order &amp; captions</button></div>
+      </div>
+    </div>
+
+    <div id="paneLinks" role="tabpanel" aria-labelledby="tabLinks" hidden>
+      <form class="card" id="linksForm">
+        <h2>Social links</h2>
+        <p class="muted">Leave any box empty to hide that button on the website.</p>
+        <div class="f"><label for="s-facebook">Facebook page</label><input type="text" id="s-facebook" placeholder="https://www.facebook.com/yourpage" autocomplete="off"></div>
+        <div class="f"><label for="s-instagram">Instagram</label><input type="text" id="s-instagram" placeholder="@yourname" autocomplete="off"></div>
+        <div class="row">
+          <div class="f"><label for="s-whatsapp">WhatsApp number</label><input type="tel" id="s-whatsapp" placeholder="07700 900123" autocomplete="off"></div>
+          <div class="f"><label for="s-whatsappMsg">First message <small>(optional)</small></label><input type="text" id="s-whatsappMsg" maxlength="200" placeholder="Hi Keith, I’d like to ask about booking a DJ."></div>
+        </div>
+        <p class="hint" style="margin:-6px 0 18px">Customers tap WhatsApp and a chat opens with this message ready to send.</p>
+
+        <h2>Review links</h2>
+        <p class="muted">Buttons under the reviews on your website. They’re also in the review request emails.</p>
+        <div class="f"><label for="s-googleReviews">Google reviews link</label><input type="url" id="s-googleReviews" placeholder="https://g.page/r/…/review" autocomplete="off"></div>
+        <div class="f"><label for="s-facebookReviews">Facebook reviews link</label><input type="url" id="s-facebookReviews" placeholder="https://www.facebook.com/yourpage/reviews" autocomplete="off"></div>
+
+        <h2>Website wording</h2>
+        <p class="muted">Leave empty to use the standard wording.</p>
+        <div class="f"><label for="s-tagline">Line under the big heading</label><input type="text" id="s-tagline" maxlength="120" placeholder="DJ for weddings, birthdays and every celebration in between, across Kent and beyond."></div>
+        <div class="f"><label for="s-about">About us</label><textarea id="s-about" maxlength="1500" placeholder="A few lines about you and how you work."></textarea></div>
+        <button class="btn full" type="submit" id="saveLinks">Save</button>
+        <p class="hint" style="text-align:center;margin-top:10px">Changes show on the website within a minute or two.</p>
+      </form>
+
+      <div class="card">
+        <h2>Reviews and bookings</h2>
+        <p class="muted">Choose which customer reviews show (Reviews tab), and manage bookings, on your dashboard.</p>
+        <a class="btn ghost" id="dashLink" href="/dashboard" target="_blank" rel="noopener">Open dashboard ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function () {
+  var APP = 'https://script.google.com/macros/s/AKfycbxLS-IIOH44aT39Q39Xxf_bfqK8gNn6OsWADENd1NZpMAix6oBZUWjBpc4XDqFuuDZq/exec';
+  var KK = 'ss_admin_k';
+  var $ = function (id) { return document.getElementById(id); };
+  var key = '';
+
+  function toast(msg, bad) {
+    var t = $('toast'); t.textContent = msg; t.className = 'toast' + (bad ? ' err' : ''); t.hidden = false;
+    clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, bad ? 6000 : 3000);
+  }
+
+  function api(action, extra) {
+    var body = { action: action, key: key };
+    for (var k in extra) body[k] = extra[k];
+    return fetch(APP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' })
+      .then(function (r) { return r.json(); }, function () { throw new Error('Couldn’t reach your booking system. Check your internet and try again.'); })
+      .then(function (r) {
+        if (!r || !r.ok) throw new Error((r && r.error) || 'Something went wrong. Please try again.');
+        return r;
+      }, function (e) { throw e instanceof Error && e.message.indexOf('Couldn') === 0 ? e : new Error('Your booking system needs updating first (add Website.gs and publish a new version).'); });
+  }
+
+  /* ───────── Sign in ───────── */
+  function keyFrom(s) {
+    s = String(s || '').trim();
+    var m = s.match(/[?&](?:k|key)=([a-f0-9]{64})/i) || s.match(/^([a-f0-9]{64})$/i);
+    return m ? m[1].toLowerCase() : '';
+  }
+  function showSignin(msg) {
+    $('admin').hidden = true; $('topLinks').hidden = true; $('signin').hidden = false;
+    $('signinErr').hidden = !msg; $('signinErr').textContent = msg || '';
+  }
+  function start(k, fromForm) {
+    key = k;
+    var btn = $('signinBtn'); btn.disabled = true; btn.textContent = 'Checking…';
+    api('admin').then(function (r) {
+      try { localStorage.setItem(KK, key); } catch (e) {}
+      $('signin').hidden = true; $('admin').hidden = false; $('topLinks').hidden = false;
+      $('dashLink').href = '/dashboard?k=' + key;
+      drawItems(r.gallery); fillLinks(r.site);
+      if (fromForm) toast('Signed in ✔ This device will remember you.');
+    }).catch(function (e) {
+      if (/dashboard link/.test(e.message)) { try { localStorage.removeItem(KK); } catch (x) {} }
+      showSignin(e.message);
+    }).then(function () { btn.disabled = false; btn.textContent = 'Sign in'; });
+  }
+  $('signinForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var k = keyFrom($('keyIn').value);
+    if (!k) { showSignin('That doesn’t look like your dashboard link. It ends in “?k=” followed by a long code.'); return; }
+    start(k, true);
+  });
+  $('signOut').onclick = function () {
+    try { localStorage.removeItem(KK); } catch (e) {}
+    key = ''; $('keyIn').value = ''; showSignin('');
+  };
+
+  // A link like /admin?k=… signs straight in (and the code is removed from the address bar)
+  var urlKey = keyFrom(location.search);
+  if (urlKey) history.replaceState(null, '', location.pathname);
+  var savedKey = ''; try { savedKey = localStorage.getItem(KK) || ''; } catch (e) {}
+  if (urlKey || /^[a-f0-9]{64}$/.test(savedKey)) start(urlKey || savedKey, !!urlKey); else showSignin('');
+
+  /* ───────── Tabs ───────── */
+  function tab(which) {
+    var media = which === 'media';
+    $('tabMedia').setAttribute('aria-selected', media); $('tabLinks').setAttribute('aria-selected', !media);
+    $('paneMedia').hidden = !media; $('paneLinks').hidden = media;
+  }
+  $('tabMedia').onclick = function () { tab('media'); };
+  $('tabLinks').onclick = function () { tab('links'); };
+
+  /* ───────── Gallery list ───────── */
+  var list = [], dirty = false;
+  function setDirty(v) { dirty = v; $('saveWrap').hidden = !v; }
+  function drawItems(items) {
+    list = (items || []).map(function (x) { return { id: x.id, type: x.type, caption: x.caption || '', thumb: x.thumb || '', name: x.name || '' }; });
+    setDirty(false); render();
+  }
+  function render() {
+    var box = $('items'); box.textContent = '';
+    if (!list.length) { var e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Nothing here yet. Add your first photo above.'; box.appendChild(e); return; }
+    list.forEach(function (it, i) {
+      var row = document.createElement('div'); row.className = 'item';
+      var th = document.createElement('div'); th.className = 'thumb';
+      if (it.thumb) th.style.backgroundImage = 'url("' + it.thumb.replace(/"/g, '') + '")';
+      else th.textContent = it.type === 'video' ? '🎬' : '🖼️';
+      var tag = document.createElement('em'); tag.textContent = it.type === 'image' ? 'Photo' : it.type === 'youtube' ? 'YouTube' : 'Video'; th.appendChild(tag);
+      var mid = document.createElement('div');
+      var inp = document.createElement('input'); inp.type = 'text'; inp.maxLength = 120; inp.value = it.caption; inp.placeholder = 'Add a caption'; inp.setAttribute('aria-label', 'Caption for item ' + (i + 1));
+      inp.oninput = function () { it.caption = inp.value; setDirty(true); };
+      mid.appendChild(inp);
+      var meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = (i === 0 ? '★ Shown biggest · ' : '') + (it.name || (it.type === 'youtube' ? 'YouTube video' : ''));
+      mid.appendChild(meta);
+      var c = document.createElement('div'); c.className = 'ctrls';
+      var up = btn('↑', 'Move up', i === 0, function () { move(i, -1); });
+      var dn = btn('↓', 'Move down', i === list.length - 1, function () { move(i, 1); });
+      var rm = btn('✕', 'Remove', false, function () { remove(it); }); rm.className = 'rm';
+      c.appendChild(up); c.appendChild(dn); c.appendChild(rm);
+      row.appendChild(th); row.appendChild(mid); row.appendChild(c);
+      box.appendChild(row);
+    });
+  }
+  function btn(t, label, dis, fn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-label', label); b.disabled = dis; b.onclick = fn; return b; }
+  function move(i, d) { var x = list.splice(i, 1)[0]; list.splice(i + d, 0, x); setDirty(true); render(); }
+  function remove(it) {
+    if (dirty) { toast('Save your changes first, then remove.', true); return; }
+    if (!confirm('Remove this from your website? (Uploaded files go to your Google Drive bin for 30 days.)')) return;
+    api('galleryRemove', { id: it.id }).then(function (r) { drawItems(r.gallery); toast(r.msg); }).catch(function (e) { toast(e.message, true); });
+  }
+  $('saveOrder').onclick = function () {
+    var b = this; b.disabled = true; b.textContent = 'Saving…';
+    api('galleryUpdate', { list: list.map(function (x) { return { id: x.id, caption: x.caption }; }) })
+      .then(function (r) { drawItems(r.gallery); toast('Saved ✔'); })
+      .catch(function (e) { toast(e.message, true); })
+      .then(function () { b.disabled = false; b.textContent = 'Save order & captions'; });
+  };
+  window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+  /* ───────── Uploads ───────── */
+  var busy = false, q = [];
+  function qLine(text) { var d = document.createElement('div'); d.textContent = text; $('queue').appendChild(d); return d; }
+  function bar(d) { var b = document.createElement('div'); b.className = 'bar'; b.innerHTML = '<i></i>'; d.appendChild(b); return b; }
+
+  // Phone photos are huge; make them a sensible size before uploading (max 2000px, JPEG)
+  function shrinkImage(file, cb) {
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      var max = 2000, w = img.naturalWidth, h = img.naturalHeight, s = Math.min(1, max / Math.max(w, h));
+      var c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
+      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      cb(c.toDataURL('image/jpeg', 0.86).split(',')[1]);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); cb(null); };
+    img.src = url;
+  }
+  function readB64(file, cb) {
+    var rd = new FileReader();
+    rd.onload = function () { cb(String(rd.result).split(',')[1]); };
+    rd.onerror = function () { cb(null); };
+    rd.readAsDataURL(file);
+  }
+
+  function addFiles(files) {
+    if (dirty) { toast('Save your caption/order changes first.', true); return; }
+    [].forEach.call(files, function (f) { q.push(f); });
+    next();
+  }
+  function next() {
+    if (busy || !q.length) return;
+    busy = true;
+    var f = q.shift(), cap = $('cap').value.trim();
+    var line = qLine((/^video\//.test(f.type) ? '🎬 ' : '🖼️ ') + f.name + ' — preparing…'), b = bar(line);
+    function fin(ok, msg) {
+      b.remove(); line.textContent = (ok ? '✔ ' : '✖ ') + f.name + (msg ? ' — ' + msg : '');
+      line.className = ok ? 'done' : 'bad'; busy = false; next();
+      if (!q.length && !busy && ok) { $('cap').value = ''; }
+    }
+    function send(item) {
+      line.firstChild.nodeValue = (item.mime.indexOf('video') === 0 ? '🎬 ' : '🖼️ ') + f.name + ' — uploading…';
+      api('galleryAdd', { item: item }).then(function (r) { drawItems(r.gallery); fin(true, 'added'); })
+        .catch(function (e) { fin(false, e.message); });
+    }
+    if (/^image\//.test(f.type)) {
+      shrinkImage(f, function (data) {
+        if (!data) return fin(false, 'couldn’t read this photo. Try a JPEG or PNG.');
+        send({ kind: 'file', mime: 'image/jpeg', name: f.name.replace(/\.[^.]+$/, '') + '.jpg', data: data, caption: cap });
+      });
+    } else if (/^video\/(mp4|quicktime|webm)$/.test(f.type) || /\.(mp4|mov|webm)$/i.test(f.name)) {
+      if (f.size > 25 * 1024 * 1024) return fin(false, 'too big (25 MB max). Add it as a YouTube link instead.');
+      var mime = f.type || (/\.mov$/i.test(f.name) ? 'video/quicktime' : /\.webm$/i.test(f.name) ? 'video/webm' : 'video/mp4');
+      line.firstChild.nodeValue = '🎬 ' + f.name + ' — reading video…';
+      readB64(f, function (data) {
+        if (!data) return fin(false, 'couldn’t read this video.');
+        send({ kind: 'file', mime: mime, name: f.name, data: data, caption: cap });
+      });
+    } else fin(false, 'not a photo or video we can use.');
+  }
+  $('file').addEventListener('change', function () { addFiles(this.files); this.value = ''; });
+  var drop = $('drop');
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+
+  $('ytForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var u = $('ytUrl').value.trim(); if (!u) return;
+    if (dirty) { toast('Save your caption/order changes first.', true); return; }
+    var b = $('ytBtn'); b.disabled = true; b.textContent = 'Adding…';
+    api('galleryAdd', { item: { kind: 'youtube', url: u, caption: $('cap').value.trim() } })
+      .then(function (r) { drawItems(r.gallery); $('ytUrl').value = ''; $('cap').value = ''; toast(r.msg); })
+      .catch(function (err) { toast(err.message, true); })
+      .then(function () { b.disabled = false; b.textContent = 'Add'; });
+  });
+
+  /* ───────── Links & text ───────── */
+  var FIELDS = ['facebook', 'instagram', 'whatsapp', 'whatsappMsg', 'googleReviews', 'facebookReviews', 'tagline', 'about'];
+  function fillLinks(s) {
+    s = s || {};
+    FIELDS.forEach(function (k) {
+      var v = s[k] || '';
+      if (k === 'instagram' && v) v = '@' + v.replace(/^https:\/\/www\.instagram\.com\//, '').replace(/\/$/, '').replace(/^@/, '');
+      if (k === 'whatsapp' && /^447\d{9}$/.test(v)) v = '0' + v.slice(2, 6) + ' ' + v.slice(6);
+      $('s-' + k).value = v;
+    });
+  }
+  $('linksForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var s = {}; FIELDS.forEach(function (k) { s[k] = $('s-' + k).value; });
+    var b = $('saveLinks'); b.disabled = true; b.textContent = 'Saving…';
+    api('saveSite', { site: s }).then(function (r) { fillLinks(r.site); toast(r.msg); })
+      .catch(function (err) { toast(err.message, true); })
+      .then(function () { b.disabled = false; b.textContent = 'Save'; });
+  });
+})();
+</script>
+</body>
+</html>

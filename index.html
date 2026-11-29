@@ -3,45 +3,590 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Book Sure Sound Entertainment</title>
-<meta name="description" content="Book Sure Sound Entertainment to DJ your wedding, birthday or celebration in Kent. Check available dates and book online.">
+<title>Sure Sound Entertainment · DJ for weddings, birthdays &amp; parties in Kent</title>
+<meta name="description" content="Sure Sound Entertainment is a mobile DJ in Kent for weddings, birthdays and celebrations. See photos and videos, read reviews and book your date online.">
 <meta name="theme-color" content="#140a2e">
 <link rel="icon" href="/icon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="Book Sure Sound Entertainment">
-<meta property="og:description" content="Weddings, birthdays and celebrations. Check available dates and book online.">
+<meta property="og:title" content="Sure Sound Entertainment">
+<meta property="og:description" content="DJ for weddings, birthdays and celebrations in Kent. See us in action and book your date online.">
 <meta property="og:image" content="https://suresoundentertainment.netlify.app/share.jpg">
 <meta property="og:url" content="https://suresoundentertainment.netlify.app/">
 <meta property="og:type" content="website">
-<script>
-  // Facebook, Instagram, Messenger and similar in-app browsers often block the booking form
-  // when it is shown inside this page, leaving it blank. In those, open the form directly instead.
-  (function () {
-    var ua = navigator.userAgent || '';
-    if (/FBAN|FBAV|FB_IAB|FBIOS|FB4A|Instagram|Messenger|MicroMessenger|Line\/|TikTok|musical_ly|Snapchat|; wv\)/i.test(ua)) {
-      location.replace('https://script.google.com/macros/s/AKfycbxLS-IIOH44aT39Q39Xxf_bfqK8gNn6OsWADENd1NZpMAix6oBZUWjBpc4XDqFuuDZq/exec');
-    }
-  })();
-</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;1,800;1,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  html,body{margin:0;height:100%;background:#140a2e}
-  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
-  noscript p{color:#fff;font:16px Arial,sans-serif;padding:24px}
-  noscript a{color:#f3cf7a}
+  :root{
+    --bg:#140a2e; --bg2:#1b0f3d; --violet:#4b22d8; --magenta:#c936d9; --gold:#f3cf7a;
+    --ink:#fff; --soft:rgba(255,255,255,.74); --faint:rgba(255,255,255,.13); --card:rgba(255,255,255,.055);
+    --grad:linear-gradient(135deg,var(--violet),var(--magenta));
+    --wa:#25d366;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:Montserrat,sans-serif;line-height:1.15;margin:0}
+  h2{font-weight:800;font-style:italic;font-size:clamp(28px,4.4vw,42px);letter-spacing:-.5px}
+  .kicker{font:700 13px Montserrat,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+  .lead{color:var(--soft);font-size:17px;max-width:620px;margin:12px 0 0}
+  section{padding:84px 0}
+  .center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;border:0;cursor:pointer;
+    font:800 16px Montserrat,sans-serif;letter-spacing:.2px;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .btn-main{background:var(--grad);color:#fff;box-shadow:0 12px 32px rgba(201,54,217,.45)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.22)}
+  .btn-ghost:hover{background:rgba(255,255,255,.14)}
+  .btn-wa{background:var(--wa);color:#05361a;box-shadow:0 10px 26px rgba(37,211,102,.3)}
+  .btn svg{width:20px;height:20px;flex:none}
+
+  /* nav */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .2s,box-shadow .2s;padding-top:env(safe-area-inset-top)}
+  .nav.solid{background:rgba(20,10,46,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--faint)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .brand{display:flex;flex-direction:column;line-height:1;text-decoration:none}
+  .brand b{font:900 italic 21px Montserrat,sans-serif;letter-spacing:.5px}
+  .brand span{font:600 11px Montserrat,sans-serif;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);margin-top:4px}
+  .nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+  .nav ul a{text-decoration:none;font-weight:600;font-size:15px;color:var(--soft)}
+  .nav ul a:hover{color:#fff}
+  .nav .btn{padding:11px 20px;font-size:14px}
+  @media (max-width:760px){ .nav ul{display:none} }
+
+  /* hero */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden;
+    background:
+      radial-gradient(900px 600px at 10% 10%, rgba(75,34,216,.9), transparent 60%),
+      radial-gradient(900px 700px at 95% 40%, rgba(201,54,217,.75), transparent 60%),
+      var(--bg)}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(transparent,var(--bg))}
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .hero h1{font-weight:900;font-style:italic;font-size:clamp(40px,6.6vw,74px);letter-spacing:-1.5px}
+  .hero h1 em{font-style:italic;background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .lead{font-size:18px}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .hero-logo{position:relative}
+  .logo-anim{position:relative;aspect-ratio:1200/880;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(201,54,217,.5),0 0 0 1px rgba(255,255,255,.12)}
+  .logo-anim img,.logo-anim canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  /* Light travelling round the ring in the logo: centre (612, 445), radius 245 on the 1200 × 880 picture */
+  .logo-anim .ring{position:absolute;left:30.58%;top:22.73%;width:40.83%;aspect-ratio:1;border-radius:50%;mix-blend-mode:screen;pointer-events:none;animation:ringspin 12s linear infinite}
+  .logo-anim .ring i{position:absolute;inset:-3%;border-radius:50%;
+    background:conic-gradient(from 0deg,transparent 0 62%,rgba(255,170,240,0) 64%,rgba(255,190,245,.55) 80%,rgba(255,245,255,1) 87%,rgba(255,255,255,0) 89%,transparent 100%);
+    -webkit-mask:radial-gradient(closest-side,transparent 93.2%,#000 95.4%,#000 96.6%,transparent 98.8%);mask:radial-gradient(closest-side,transparent 93.2%,#000 95.4%,#000 96.6%,transparent 98.8%)}
+  .logo-anim .ring b{position:absolute;inset:-12%;border-radius:50%;filter:blur(10px);opacity:.85;
+    background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,120,235,.7) 85%,rgba(255,230,255,.9) 87%,transparent 90%);
+    -webkit-mask:radial-gradient(closest-side,transparent 72%,#000 80%,#000 84%,transparent 92%);mask:radial-gradient(closest-side,transparent 72%,#000 80%,#000 84%,transparent 92%)}
+  @keyframes ringspin{to{transform:rotate(360deg)}}
+  .logo-anim.paused .ring{animation-play-state:paused}
+  @media (prefers-reduced-motion:reduce){ .logo-anim .ring{animation:none} .logo-anim canvas{display:none} }
+  .hero-logo::before{content:"";position:absolute;inset:-18px;border-radius:40px;background:var(--grad);filter:blur(40px);opacity:.45;z-index:-1}
+  .rating-pill{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--faint);font-size:14px;color:var(--soft);text-decoration:none}
+  .rating-pill b{color:var(--gold);letter-spacing:2px}
+  .eq{display:flex;gap:4px;align-items:flex-end;height:22px;margin-bottom:18px}
+  .eq i{width:5px;border-radius:3px;background:var(--gold);animation:eq 1.1s ease-in-out infinite}
+  .eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}.eq i:nth-child(5){animation-delay:.6s}
+  @keyframes eq{0%,100%{height:5px}50%{height:22px}}
+  @media (prefers-reduced-motion:reduce){ .eq i{animation:none;height:14px} html{scroll-behavior:auto} }
+  @media (max-width:860px){
+    .hero{min-height:auto;padding-top:96px}
+    .hero .wrap{grid-template-columns:1fr;gap:34px}
+    .hero-logo{max-width:460px;order:-1}
+  }
+
+  /* services */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+  .card{background:var(--card);border:1px solid var(--faint);border-radius:24px;padding:28px}
+  .card .ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:var(--grad);box-shadow:0 10px 24px rgba(201,54,217,.35);margin-bottom:18px}
+  .card h3{font-size:21px;font-weight:800;margin-bottom:8px}
+  .card p{margin:0;color:var(--soft)}
+  @media (max-width:860px){ .cards{grid-template-columns:1fr} }
+
+  /* about */
+  .about{background:var(--bg2)}
+  .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .about-text p{color:var(--soft);font-size:17px;margin:14px 0 0;white-space:pre-line}
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;background:var(--card);border:1px solid var(--faint);border-radius:20px;padding:18px 20px}
+  .steps li::before{content:counter(s);width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font:900 italic 22px Montserrat,sans-serif;background:rgba(243,207,122,.14);color:var(--gold)}
+  .steps b{display:block;font-family:Montserrat,sans-serif;font-size:17px;margin-bottom:2px}
+  .steps span{color:var(--soft);font-size:15px}
+  @media (max-width:860px){ .about .wrap{grid-template-columns:1fr;gap:36px} }
+
+  /* gallery */
+  .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:38px}
+  .gal figure{margin:0;position:relative;border-radius:18px;overflow:hidden;background:var(--card);aspect-ratio:1}
+  .gal figure:first-child{grid-column:span 2;grid-row:span 2}
+  .gal button{all:unset;cursor:pointer;display:block;width:100%;height:100%}
+  .gal button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;border-radius:18px}
+  .gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .gal figure:hover img{transform:scale(1.05)}
+  .gal .vid{width:100%;height:100%;display:grid;place-items:center;background:var(--grad) center/cover no-repeat}
+  .gal .play{width:62px;height:62px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;backdrop-filter:blur(4px)}
+  .gal .play svg{width:26px;height:26px;margin-left:4px;fill:#fff}
+  .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;font-size:13.5px;font-weight:500;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none}
+  .gal-more{margin-top:22px}
+  @media (max-width:860px){ .gal{grid-template-columns:repeat(2,1fr);gap:8px} .gal figure{border-radius:14px} }
+
+  .lb{position:fixed;inset:0;z-index:80;background:rgba(6,2,16,.95);display:flex;align-items:center;justify-content:center;padding:60px 14px}
+  .lb[hidden]{display:none}
+  .lb-body{max-width:min(1100px,100%);width:100%;display:flex;flex-direction:column;align-items:center}
+  .lb img{max-height:78vh;width:auto;border-radius:14px}
+  .lb iframe,.lb video{width:100%;aspect-ratio:16/9;max-height:78vh;border:0;border-radius:14px;background:#000}
+  .lb p{margin:14px 0 0;text-align:center;color:var(--soft)}
+  .lb .x,.lb .arr{position:absolute;width:46px;height:46px;border-radius:14px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;cursor:pointer;display:grid;place-items:center}
+  .lb .x{top:calc(14px + env(safe-area-inset-top));right:14px}
+  .lb .arr{top:50%;transform:translateY(-50%)}
+  .lb .prev{left:12px}.lb .next{right:12px}
+  @media (max-width:600px){ .lb .arr{top:auto;bottom:calc(16px + env(safe-area-inset-bottom));transform:none} }
+
+  /* reviews */
+  .reviews{background:var(--bg2)}
+  .rev-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  .avg{display:flex;align-items:center;gap:14px;margin-top:14px}
+  .avg .big{font:900 italic 46px Montserrat,sans-serif;line-height:1}
+  .avg .st{color:var(--gold);letter-spacing:3px;font-size:20px}
+  .avg small{display:block;color:var(--soft)}
+  .revs{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:34px;padding:4px 2px 16px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+  .rev{flex:0 0 min(360px,86%);scroll-snap-align:start;background:var(--card);border:1px solid var(--faint);border-radius:22px;padding:24px;display:flex;flex-direction:column}
+  .rev .st{color:var(--gold);letter-spacing:3px;font-size:18px}
+  .rev p{margin:12px 0 16px;font-size:15.5px;flex:1;white-space:pre-line}
+  .rev .more{background:none;border:0;color:var(--gold);font:600 14px Inter,sans-serif;padding:0;margin:-8px 0 14px;cursor:pointer;align-self:flex-start}
+  .rev .who{font-weight:600}
+  .rev .who small{display:block;color:var(--soft);font-weight:400}
+  .rev-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .noreviews{margin-top:28px;color:var(--soft)}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:40px}
+  .cta-card{display:flex;flex-direction:column;gap:6px;padding:26px;border-radius:24px;text-decoration:none;border:1px solid var(--faint);background:var(--card);transition:transform .15s,background .15s}
+  .cta-card:hover{transform:translateY(-3px);background:rgba(255,255,255,.09)}
+  .cta-card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .cta-card .ci{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:12px}
+  .cta-card .ci svg{width:28px;height:28px}
+  .cta-card b{font:800 19px Montserrat,sans-serif}
+  .cta-card span{color:var(--soft);font-size:15px}
+  .cta-card.book{background:var(--grad);border:0;box-shadow:0 18px 40px rgba(201,54,217,.35)}
+  .cta-card.book span{color:rgba(255,255,255,.88)}
+  .ci.book{background:rgba(255,255,255,.2)}
+  .ci.wa{background:var(--wa)}
+  .ci.fb{background:#1877f2}
+  .ci.ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b 50%,#6228d7)}
+
+  /* final band */
+  .band{padding:70px 0;text-align:center;background:radial-gradient(700px 300px at 50% 100%, rgba(201,54,217,.45), transparent 70%)}
+  .band h2{margin-bottom:22px}
+
+  footer{border-top:1px solid var(--faint);padding:34px 0 calc(34px + env(safe-area-inset-bottom));color:rgba(255,255,255,.55);font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+  footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+  footer a{color:rgba(255,255,255,.7);text-decoration:none}
+  footer a:hover{color:#fff}
+  .social-row{display:flex;gap:10px}
+  .social-row a{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.08)}
+  .social-row svg{width:20px;height:20px;fill:#fff}
+
+  /* floating whatsapp */
+  .wa-float{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.4);transition:transform .15s}
+  .wa-float:hover{transform:scale(1.07)}
+  .wa-float svg{width:32px;height:32px;fill:#fff}
+  .wa-float[hidden]{display:none}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){ .reveal{opacity:1;transform:none;transition:none} }
+  [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<iframe src="https://script.google.com/macros/s/AKfycbxLS-IIOH44aT39Q39Xxf_bfqK8gNn6OsWADENd1NZpMAix6oBZUWjBpc4XDqFuuDZq/exec" title="Sure Sound Entertainment booking" allow="clipboard-write"></iframe>
-<noscript><p>Please <a href="https://script.google.com/macros/s/AKfycbxLS-IIOH44aT39Q39Xxf_bfqK8gNn6OsWADENd1NZpMAix6oBZUWjBpc4XDqFuuDZq/exec">open the booking page here</a>.</p></noscript>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Sure Sound Entertainment, back to top"><b>SURE SOUND</b><span>Entertainment</span></a>
+    <ul>
+      <li><a href="#services">Events</a></li>
+      <li data-need="gallery" hidden><a href="#gallery">Gallery</a></li>
+      <li data-need="reviews" hidden><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-main" href="/book">Book now</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <h1>Your night,<br><em>your music.</em></h1>
+        <p class="lead" id="tagline">DJ for weddings, birthdays and every celebration in between, across Kent and beyond.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-main" href="/book">Check dates &amp; book</a>
+          <a class="btn btn-wa" id="heroWa" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.2 1.3 15.2 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.6-8.4z"/></svg>WhatsApp us</a>
+        </div>
+        <a class="rating-pill" id="ratingPill" href="#reviews" hidden></a>
+      </div>
+      <div class="hero-logo">
+        <div class="logo-anim" id="logoAnim">
+          <img src="/logo-hero.jpg" width="1200" height="880" alt="Sure Sound Entertainment logo">
+          <div class="ring" aria-hidden="true"><b></b><i></i></div>
+          <canvas id="fx" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap center">
+      <p class="kicker reveal">What we do</p>
+      <h2 class="reveal">Music that fills the dancefloor</h2>
+      <p class="lead reveal">Tell us the music you love, the songs you need and anything you’d rather we skipped. We plan the night around you.</p>
+      <div class="cards">
+        <article class="card reveal"><div class="ico" aria-hidden="true">💍</div><h3>Weddings</h3><p>From the first dance to the last song, with your must-plays and cake cutting built into the running order.</p></article>
+        <article class="card reveal"><div class="ico" aria-hidden="true">🎂</div><h3>Birthdays</h3><p>Milestone birthdays and family parties, with the decades and genres your guests will actually dance to.</p></article>
+        <article class="card reveal"><div class="ico" aria-hidden="true">🎉</div><h3>Every celebration</h3><p>Anniversaries, engagements, christenings, proms, Christmas and work parties. If it’s a party, we’re in.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="about-text">
+        <p class="kicker reveal">About us</p>
+        <h2 class="reveal">Sure Sound Entertainment</h2>
+        <p class="reveal" id="aboutText">We’re a mobile DJ based in Kent, playing weddings, birthdays and celebrations. Every night is planned around you: your favourite genres, your must-play songs and a do-not-play list we stick to.</p>
+      </div>
+      <div>
+        <p class="kicker reveal">Booking is easy</p>
+        <ol class="steps">
+          <li class="reveal"><div><b>Pick your date online</b><span>See live availability and send your request in a couple of minutes.</span></div></li>
+          <li class="reveal"><div><b>We confirm by email</b><span>Your date is held while we check everything, then we send your price.</span></div></li>
+          <li class="reveal"><div><b>Secure it with a deposit</b><span id="depositLine">Pay the booking deposit and your date is yours. It comes off your final balance.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" hidden>
+    <div class="wrap center">
+      <p class="kicker reveal">Gallery</p>
+      <h2 class="reveal">See us in action</h2>
+      <p class="lead reveal">Our setups, lighting and dancefloors.</p>
+      <div class="gal" id="gal"></div>
+      <div class="gal-more"><button class="btn btn-ghost" id="galMore" type="button" hidden>Show more</button></div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews" hidden>
+    <div class="wrap">
+      <div class="rev-head">
+        <div>
+          <p class="kicker reveal">Reviews</p>
+          <h2 class="reveal">What our customers say</h2>
+          <div class="avg" id="avg" hidden></div>
+        </div>
+      </div>
+      <div class="revs" id="revs" tabindex="0" aria-label="Customer reviews"></div>
+      <p class="noreviews" id="noReviews" hidden>Had us at your party? We’d love to hear how it went.</p>
+      <div class="rev-links" id="revLinks"></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap center">
+      <p class="kicker reveal">Get in touch</p>
+      <h2 class="reveal">Let’s plan your night</h2>
+      <p class="lead reveal">Book online in a few minutes, or drop us a message with any questions.</p>
+      <div class="contact-grid" id="contactGrid">
+        <a class="cta-card book reveal" href="/book">
+          <div class="ci book"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8.5 15l2.2 2.2L15.5 12.5"/></svg></div>
+          <b>Book online</b><span>Check dates and send your request</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 class="reveal">Got a date in mind?</h2>
+      <a class="btn btn-main reveal" href="/book">Check availability</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr"></span> Sure Sound Entertainment</div>
+    <div class="social-row" id="footSocial"></div>
+    <nav aria-label="Footer">
+      <a href="/book">Book</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/admin" rel="nofollow">Admin</a>
+    </nav>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Message us on WhatsApp" hidden></a>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo or video">
+  <button class="x" type="button" id="lbX" aria-label="Close">×</button>
+  <button class="arr prev" type="button" id="lbPrev" aria-label="Previous">‹</button>
+  <div class="lb-body"><div id="lbMedia"></div><p id="lbCap"></p></div>
+  <button class="arr next" type="button" id="lbNext" aria-label="Next">›</button>
+</div>
+
 <script>
-  // Keep Netlify's "Powered by Netlify" badge in the bottom-right corner, out of the way of the page header.
+(function () {
+  // The booking system (Google Apps Script). Website.gs answers the { action: 'site' } request.
+  var APP = 'https://script.google.com/macros/s/AKfycbxLS-IIOH44aT39Q39Xxf_bfqK8gNn6OsWADENd1NZpMAix6oBZUWjBpc4XDqFuuDZq/exec';
+  var $ = function (id) { return document.getElementById(id); };
+  $('yr').textContent = new Date().getFullYear();
+
+  var ICON = {
+    wa: '<path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.2 1.3 15.2 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.6-8.4z"/>',
+    fb: '<path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/>',
+    ig: '<path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4 1.2-.1 1.6-.1 4.8-.1M12 0C8.7 0 8.3 0 7.1.1 5.8.1 4.9.3 4.1.6c-.8.3-1.5.7-2.1 1.4C1.3 2.6.9 3.3.6 4.1.3 4.9.1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.3 2.2.6 2.9.3.8.7 1.5 1.4 2.1.7.7 1.3 1.1 2.1 1.4.8.3 1.6.5 2.9.6 1.3.1 1.7.1 4.9.1s3.7 0 4.9-.1c1.3-.1 2.2-.3 2.9-.6.8-.3 1.5-.7 2.1-1.4.7-.7 1.1-1.3 1.4-2.1.3-.8.5-1.6.6-2.9.1-1.3.1-1.7.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.2-.6-2.9-.3-.8-.7-1.5-1.4-2.1C21.4 1.3 20.7.9 19.9.6 19.1.3 18.2.1 16.9.1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/>',
+    g: '<path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.4z" fill="#4285f4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" fill="#34a853"/><path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z" fill="#fbbc05"/><path d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.3 3-4.1 5.6-4.1z" fill="#ea4335"/>'
+  };
+  function svg(name, fill) { return '<svg viewBox="0 0 24 24" aria-hidden="true"' + (fill ? ' fill="' + fill + '"' : '') + '>' + ICON[name] + '</svg>'; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function safeUrl(u, hosts) {
+    try { var x = new URL(u); if (x.protocol !== 'https:') return ''; if (hosts && !hosts.test(x.hostname)) return ''; return x.href; } catch (e) { return ''; }
+  }
+
+  // ---- Nav background once scrolled ----
+  var nav = $('nav');
+  function navBg() { nav.classList.toggle('solid', window.scrollY > 20); }
+  window.addEventListener('scroll', navBg, { passive: true }); navBg();
+
+  // ---- Fade-in as sections scroll into view ----
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 }) : null;
+  function watch(root) { [].forEach.call((root || document).querySelectorAll('.reveal:not(.in)'), function (n) { io ? io.observe(n) : n.classList.add('in'); }); }
+  watch();
+
+  // ---- Content from the booking system ----
+  function render(d) {
+    if (!d) return;
+    var L = d.links || {};
+    if (d.tagline) $('tagline').textContent = d.tagline;
+    if (d.about) $('aboutText').textContent = d.about;
+    if (d.deposit > 0) $('depositLine').textContent = 'Pay the £' + d.deposit + ' booking deposit and your date is yours. It comes off your final balance.';
+    else if (d.deposit === 0) $('depositLine').textContent = 'Once we’ve confirmed, your date is yours.';
+
+    var wa = safeUrl(L.whatsapp, /^(wa\.me|api\.whatsapp\.com)$/);
+    var fb = safeUrl(L.facebook, /(^|\.)(facebook\.com|fb\.com|fb\.me)$/);
+    var ig = safeUrl(L.instagram, /(^|\.)instagram\.com$/);
+    var gRev = safeUrl(L.googleReviews), fRev = safeUrl(L.facebookReviews);
+
+    // WhatsApp buttons
+    $('heroWa').hidden = $('waFloat').hidden = true;
+    if (wa) {
+      $('heroWa').href = wa; $('heroWa').hidden = false;
+      var f = $('waFloat'); f.href = wa; f.innerHTML = svg('wa'); f.hidden = false;
+    }
+
+    // Contact cards + footer icons
+    var grid = $('contactGrid'), foot = $('footSocial');
+    [].forEach.call(grid.querySelectorAll('.social'), function (n) { n.remove(); });
+    foot.textContent = '';
+    [
+      wa && { cls: 'wa', icon: 'wa', title: 'WhatsApp', sub: 'Message us with any questions', href: wa, label: 'WhatsApp' },
+      fb && { cls: 'fb', icon: 'fb', title: 'Facebook', sub: 'Follow us for photos and news', href: fb, label: 'Facebook' },
+      ig && { cls: 'ig', icon: 'ig', title: 'Instagram', sub: L.instagramHandle || 'See our latest setups', href: ig, label: 'Instagram' }
+    ].filter(Boolean).forEach(function (s) {
+      var a = el('a', 'cta-card social reveal'); a.href = s.href; a.target = '_blank'; a.rel = 'noopener';
+      var ci = el('div', 'ci ' + s.cls); ci.innerHTML = svg(s.icon, '#fff'); a.appendChild(ci);
+      a.appendChild(el('b', null, s.title)); a.appendChild(el('span', null, s.sub));
+      grid.appendChild(a);
+      var f2 = el('a'); f2.href = s.href; f2.target = '_blank'; f2.rel = 'noopener'; f2.setAttribute('aria-label', s.label); f2.innerHTML = svg(s.icon);
+      foot.appendChild(f2);
+    });
+
+    renderGallery(d.gallery || []);
+    renderReviews(d.reviews || [], d.rating, gRev, fRev);
+    watch();
+  }
+
+  // ---- Gallery ----
+  var items = [], cur = 0, SHOW = 9;
+  function renderGallery(g) {
+    items = g.filter(function (it) { return it && (it.type === 'image' || it.type === 'youtube' || it.type === 'drive'); });
+    var box = $('gal'); box.textContent = '';
+    $('gallery').hidden = !items.length;
+    document.querySelector('[data-need=gallery]').hidden = !items.length;
+    if (!items.length) return;
+    items.forEach(function (it, i) {
+      var f = el('figure', 'reveal'); if (i >= SHOW) f.hidden = true;
+      var b = el('button'); b.type = 'button';
+      b.setAttribute('aria-label', (it.type === 'image' ? 'Open photo' : 'Play video') + (it.caption ? ': ' + it.caption : ''));
+      if (it.type === 'image') {
+        var img = el('img'); img.src = it.thumb || it.url; img.alt = it.caption || 'Sure Sound Entertainment at an event'; img.loading = 'lazy'; img.decoding = 'async';
+        b.appendChild(img);
+      } else {
+        var v = el('div', 'vid');
+        if (it.type === 'youtube') v.style.backgroundImage = 'url("https://i.ytimg.com/vi/' + encodeURIComponent(it.id) + '/hqdefault.jpg")';
+        v.innerHTML = '<div class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg></div>';
+        b.appendChild(v);
+      }
+      b.addEventListener('click', function () { open(i); });
+      f.appendChild(b);
+      if (it.caption) f.appendChild(el('figcaption', null, it.caption));
+      box.appendChild(f);
+    });
+    var more = $('galMore');
+    more.hidden = items.length <= SHOW;
+    more.onclick = function () { [].forEach.call(box.children, function (n) { n.hidden = false; }); more.hidden = true; watch(box); };
+  }
+
+  var lb = $('lb'), media = $('lbMedia'), lastFocus = null;
+  function show(i) {
+    cur = (i + items.length) % items.length;
+    var it = items[cur], m;
+    media.textContent = '';
+    if (it.type === 'image') { m = el('img'); m.src = it.url; m.alt = it.caption || 'Sure Sound Entertainment at an event'; }
+    else {
+      m = el('iframe'); m.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; m.allowFullscreen = true; m.title = it.caption || 'Video';
+      m.src = it.type === 'youtube' ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(it.id) + '?autoplay=1&rel=0' : safeUrl(it.embed, /^drive\.google\.com$/);
+    }
+    media.appendChild(m);
+    $('lbCap').textContent = it.caption || '';
+    $('lbPrev').hidden = $('lbNext').hidden = items.length < 2;
+  }
+  function open(i) { lastFocus = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; $('lbX').focus(); }
+  function close() { lb.hidden = true; media.textContent = ''; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+  $('lbX').onclick = close;
+  $('lbPrev').onclick = function () { show(cur - 1); };
+  $('lbNext').onclick = function () { show(cur + 1); };
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(cur - 1);
+    else if (e.key === 'ArrowRight') show(cur + 1);
+  });
+  var tx = null;
+  lb.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (tx == null || items.length < 2) return;
+    var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+  });
+
+  // ---- Reviews ----
+  function stars(n) { n = Math.max(0, Math.min(5, Math.round(n))); return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); }
+  function renderReviews(r, rating, gRev, fRev) {
+    var any = r.length || gRev || fRev;
+    $('reviews').hidden = !any;
+    document.querySelector('[data-need=reviews]').hidden = !any;
+    $('avg').hidden = $('ratingPill').hidden = true;
+    if (!any) return;
+    var box = $('revs'); box.textContent = '';
+    box.hidden = !r.length; $('noReviews').hidden = !!r.length;
+    if (rating && rating.count) {
+      var a = $('avg'); a.textContent = ''; a.hidden = false;
+      a.appendChild(el('div', 'big', rating.avg.toFixed(1)));
+      var s = el('div'); s.appendChild(el('div', 'st', stars(rating.avg)));
+      s.appendChild(el('small', null, 'from ' + rating.count + ' review' + (rating.count === 1 ? '' : 's')));
+      a.appendChild(s);
+      var pill = $('ratingPill'); pill.textContent = '';
+      pill.appendChild(el('b', null, stars(rating.avg)));
+      pill.appendChild(document.createTextNode(rating.avg.toFixed(1) + ' from ' + rating.count + ' review' + (rating.count === 1 ? '' : 's')));
+      pill.hidden = false;
+    }
+    r.forEach(function (x) {
+      var c = el('article', 'rev reveal');
+      var st = el('div', 'st', stars(x.stars)); st.setAttribute('aria-label', x.stars + ' out of 5 stars'); c.appendChild(st);
+      var p = el('p'); var txt = x.text || ''; var long = txt.length > 260;
+      p.textContent = long ? txt.slice(0, 240).replace(/\s+\S*$/, '') + '…' : (txt || 'Five stars from a happy customer.');
+      c.appendChild(p);
+      if (long) { var m = el('button', 'more', 'Read more'); m.type = 'button'; m.onclick = function () { p.textContent = txt; m.remove(); }; c.appendChild(m); }
+      var w = el('div', 'who', x.name || 'Customer');
+      w.appendChild(el('small', null, [x.type, x.when].filter(Boolean).join(' · ')));
+      c.appendChild(w);
+      box.appendChild(c);
+    });
+    var links = $('revLinks'); links.textContent = '';
+    if (gRev) { var g = el('a', 'btn btn-ghost'); g.href = gRev; g.target = '_blank'; g.rel = 'noopener'; g.innerHTML = svg('g'); g.appendChild(document.createTextNode('Google reviews')); links.appendChild(g); }
+    if (fRev) { var f = el('a', 'btn btn-ghost'); f.href = fRev; f.target = '_blank'; f.rel = 'noopener'; f.innerHTML = svg('fb', '#1877f2'); f.appendChild(document.createTextNode('Facebook reviews')); links.appendChild(f); }
+  }
+
+  // ---- Load: show the last copy straight away, then fetch fresh ----
+  var CK = 'ss_site_v1';
+  try { var saved = JSON.parse(localStorage.getItem(CK) || 'null'); if (saved) render(saved); } catch (e) {}
+
+  var ctl = 'AbortController' in window ? new AbortController() : null;
+  var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+  fetch(APP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'site' }), redirect: 'follow', signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      clearTimeout(timer);
+      if (!res || !res.ok || !res.site) return;
+      render(res.site);
+      try { localStorage.setItem(CK, JSON.stringify(res.site)); } catch (e) {}
+    })
+    .catch(function () { clearTimeout(timer); });
+})();
+</script>
+<script>
+// Logo animation: gold sparkles that twinkle and drift around the logo
+{
+  const box = document.getElementById('logoAnim'), cv = document.getElementById('fx');
+  if (box && cv && cv.getContext && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const cx = cv.getContext('2d'), W0 = 1200, H0 = 880, COUNT = 90;
+    const clouds = [{ x: 330, y: 330, rx: 140, ry: 150, dir: -1 }, { x: 890, y: 410, rx: 120, ry: 200, dir: 1 }];
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const spawn = (p, fresh) => {
+      const c = clouds[Math.random() < .55 ? 0 : 1], a = rnd(0, 6.283), r = Math.sqrt(Math.random());
+      p.x = c.x + Math.cos(a) * c.rx * r; p.y = c.y + Math.sin(a) * c.ry * r;
+      p.vx = c.dir * rnd(2, 9); p.vy = rnd(-10, -2);
+      p.size = Math.random() < .12 ? rnd(3, 5.5) : rnd(.8, 2.4);
+      p.life = rnd(3, 7); p.age = fresh ? rnd(0, p.life) : 0; p.tw = rnd(1.2, 3.2); p.ph = rnd(0, 6.28); p.star = p.size > 3;
+      return p;
+    };
+    const parts = Array.from({ length: COUNT }, () => spawn({}, true));
+    let scale = 1, dpr = 1, last = 0, visible = true, raf = 0;
+    const size = () => { const r = box.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); scale = r.width / W0; };
+    const sizeObs = new ResizeObserver(size); sizeObs.observe(box);
+    const draw = t => {
+      const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
+      cx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0); cx.clearRect(0, 0, W0, H0); cx.globalCompositeOperation = 'lighter';
+      for (const p of parts) {
+        p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.age > p.life) spawn(p, false);
+        const tw = .45 + .55 * Math.sin(t / 1000 * p.tw * 2 + p.ph) ** 2, a = Math.max(0, Math.min(1, p.age / .8, (p.life - p.age) / 1.2) * tw), s = p.size;
+        const g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, s * 4);
+        g.addColorStop(0, `rgba(255,244,205,${a})`); g.addColorStop(.35, `rgba(243,207,122,${a * .55})`); g.addColorStop(1, 'rgba(243,207,122,0)');
+        cx.fillStyle = g; cx.beginPath(); cx.arc(p.x, p.y, s * 4, 0, 6.283); cx.fill();
+        if (p.star) { const L = s * 5 * tw; cx.strokeStyle = `rgba(255,248,220,${a * .8})`; cx.lineWidth = .9; cx.beginPath(); cx.moveTo(p.x - L, p.y); cx.lineTo(p.x + L, p.y); cx.moveTo(p.x, p.y - L); cx.lineTo(p.x, p.y + L); cx.stroke(); }
+      }
+      raf = visible ? requestAnimationFrame(draw) : 0;
+    };
+    // Only animate while the logo is on screen (saves phone battery)
+    const visObs = new IntersectionObserver(es => {
+      visible = es[0].isIntersecting; box.classList.toggle('paused', !visible);
+      if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(draw); }
+    });
+    visObs.observe(box);
+    size(); raf = requestAnimationFrame(draw);
+  }
+}
+</script>
+<script>
+  // Keep Netlify's "Powered by Netlify" badge out of the way (bottom-left, so it doesn't sit under the WhatsApp button).
   (function () {
     function place() {
       var b = document.getElementById('nl-badge-frame');
       if (!b) return;
       if (!b.__watched) { b.__watched = true; new MutationObserver(place).observe(b, { attributes: true, attributeFilter: ['style'] }); }
-      var gap = window.innerWidth < 600 ? '2px' : '12px';   // tucked right into the corner on phones
-      var s = b.style, want = { top: 'auto', left: 'auto', right: gap, bottom: 'calc(' + gap + ' + env(safe-area-inset-bottom, 0px))' };
+      var gap = window.innerWidth < 600 ? '2px' : '12px';
+      var s = b.style, want = { top: 'auto', right: 'auto', left: gap, bottom: 'calc(' + gap + ' + env(safe-area-inset-bottom, 0px))' };
       for (var k in want) if (s.getPropertyValue(k) !== want[k] || s.getPropertyPriority(k) !== 'important') s.setProperty(k, want[k], 'important');
     }
     place();

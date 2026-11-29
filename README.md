@@ -1,9 +1,12 @@
-# Sure Sound Entertainment – booking site
+# Sure Sound Entertainment – website and booking
 
-The public booking link for Sure Sound Entertainment. Netlify publishes this repository automatically.
+Netlify publishes this repository automatically to https://suresoundentertainment.netlify.app
 
-- `index.html` shows the booking form (a Google Apps Script web app on keith.reynolds76@googlemail.com) full screen, without the Google banner.
-- Live at https://suresoundentertainment.netlify.app (terms at /terms).
-- `/terms` shows the Terms & Conditions.
-- The booking system itself (Google Sheet, calendar, emails) lives in the "Sure sound bookings" sheet → Extensions → Apps Script.
-  Publish code changes there with Deploy → Manage deployments → MAIN booking link → pencil → New version, so this link never needs changing.
+- `/` (`index.html`) – the website: events, about, photos & videos, reviews, Facebook / Instagram / WhatsApp, links to booking.
+  Its photos, videos, reviews and links come live from the booking system (Website.gs in the Apps Script project).
+- `/book` (`book.html`) – the booking form (the Google Apps Script web app) full screen, without the Google banner.
+- `/admin` (`admin.html`) – Keith's website admin: upload photos & videos, add YouTube links, captions and order,
+  social links, review links and the website wording. Sign in once with the private dashboard link.
+- `/dashboard`, `/go`, `/review`, `/terms`, `/privacy` – as before.
+
+The booking system itself (Google Sheet, calendar, emails) lives in the "Sure sound bookings" sheet → Extensions → Apps Script.

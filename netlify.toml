@@ -2,8 +2,13 @@
   publish = "."
 
 [[redirects]]
-  from = "/demo"
-  to = "/demo.html"
+  from = "/book"
+  to = "/book.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
   status = 200
 
 [[redirects]]
@@ -53,8 +58,9 @@
     Cache-Control = "no-cache"
 
 [[headers]]
-  for = "/demo*"
+  for = "/admin*"
   [headers.values]
+    Referrer-Policy = "no-referrer"
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-cache"
 

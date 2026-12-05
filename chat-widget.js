@@ -5,7 +5,7 @@
  *   <script src="/chat-widget.js" data-endpoint="PASTE_WEB_APP_URL_HERE" defer></script>
  *
  * Use data-endpoint="demo" to try it without the backend.
- * The button sits bottom-left so it doesn't cover the WhatsApp button.
+ * The button sits bottom-left, above the Netlify badge and clear of the WhatsApp button.
  */
 (function () {
   'use strict';
@@ -21,7 +21,7 @@
 
   /* ---------------- styles ---------------- */
   var css = "\
-.ssc-btn{position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:2147483000;display:flex;align-items:center;gap:10px;height:60px;padding:0 20px 0 16px;border:0;border-radius:999px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#4b22d8,#c936d9);box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.12) inset;font:800 15px Montserrat,Inter,system-ui,sans-serif;letter-spacing:.2px;transition:transform .15s}\
+.ssc-btn{position:fixed;left:18px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:2147483000;display:flex;align-items:center;gap:10px;height:60px;padding:0 20px 0 16px;border:0;border-radius:999px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#4b22d8,#c936d9);box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.12) inset;font:800 15px Montserrat,Inter,system-ui,sans-serif;letter-spacing:.2px;transition:transform .15s}\
 .ssc-btn:hover{transform:translateY(-2px)}\
 .ssc-btn:focus-visible,.ssc-panel button:focus-visible,.ssc-panel textarea:focus-visible{outline:3px solid #f3cf7a;outline-offset:2px}\
 .ssc-btn svg{width:26px;height:26px;flex:none}\
@@ -61,7 +61,7 @@
 .ssc-foot{font-size:11.5px;color:rgba(255,255,255,.45);text-align:center;padding:0 12px 8px;background:#1b0f3d}\
 .ssc-foot a{color:rgba(255,255,255,.7)}\
 @media (max-width:520px){\
- .ssc-btn{left:14px;bottom:calc(14px + env(safe-area-inset-bottom));height:56px;padding:0 16px 0 14px}\
+ .ssc-btn{left:14px;bottom:calc(68px + env(safe-area-inset-bottom));height:56px;padding:0 16px 0 14px}\
  .ssc-btn .ssc-label{display:none}.ssc-btn{width:56px;padding:0;justify-content:center}.ssc-btn .ssc-dot{left:36px}\
  .ssc-panel{left:0;right:0;bottom:0;width:100%;height:100%;height:100dvh;border-radius:0}\
 }\

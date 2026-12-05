@@ -27,8 +27,10 @@
 .ssc-btn svg{width:26px;height:26px;flex:none}\
 .ssc-btn .ssc-dot{position:absolute;top:6px;left:40px;width:10px;height:10px;border-radius:50%;background:#f3cf7a;box-shadow:0 0 0 2px #4b22d8}\
 .ssc-btn[aria-expanded=true]{opacity:0;pointer-events:none}\
-.ssc-panel{position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:2147483001;width:min(380px,calc(100vw - 36px));height:min(600px,calc(100vh - 36px));height:min(600px,calc(100dvh - 36px));display:flex;flex-direction:column;background:#140a2e;color:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12);font:15px/1.45 Inter,system-ui,sans-serif;transform-origin:bottom left;animation:ssc-in .18s ease-out}\
+.ssc-panel{position:fixed;left:18px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:2147483001;margin:0;padding:0;box-sizing:border-box;width:min(380px,calc(100vw - 36px));height:min(600px,calc(100vh - 96px));height:min(600px,calc(100dvh - 96px));display:flex;flex-direction:column;background:#140a2e;color:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12);font:15px/1.45 Inter,system-ui,sans-serif;transform-origin:bottom left;animation:ssc-in .18s ease-out}\
 .ssc-panel[hidden]{display:none}\
+.ssc-panel *,.ssc-panel *::before,.ssc-panel *::after{box-sizing:border-box}\
+.ssc-panel p,.ssc-panel div,.ssc-panel form{margin:0}\
 @keyframes ssc-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}\
 .ssc-head{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:linear-gradient(135deg,#4b22d8,#c936d9)}\
 .ssc-av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.18);flex:none}\
@@ -53,7 +55,7 @@
 .ssc-chips button{border:1px solid rgba(243,207,122,.5);background:rgba(243,207,122,.08);color:#f3cf7a;border-radius:999px;padding:8px 13px;font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer;min-height:36px}\
 .ssc-chips button:hover{background:rgba(243,207,122,.18)}\
 .ssc-form{display:flex;gap:8px;align-items:flex-end;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.1);background:#1b0f3d}\
-.ssc-form textarea{flex:1;resize:none;max-height:110px;min-height:44px;padding:11px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:16px/1.35 Inter,system-ui,sans-serif}\
+.ssc-form textarea{flex:1;resize:none;margin:0;overflow-y:auto;scrollbar-width:none;max-height:110px;min-height:44px;padding:11px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:16px/1.35 Inter,system-ui,sans-serif}\
 .ssc-form textarea::placeholder{color:rgba(255,255,255,.5)}\
 .ssc-send{width:44px;height:44px;border:0;border-radius:14px;background:linear-gradient(135deg,#4b22d8,#c936d9);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}\
 .ssc-send:disabled{opacity:.45;cursor:default}\
@@ -64,6 +66,7 @@
  .ssc-btn{left:14px;bottom:calc(68px + env(safe-area-inset-bottom));height:56px;padding:0 16px 0 14px}\
  .ssc-btn .ssc-label{display:none}.ssc-btn{width:56px;padding:0;justify-content:center}.ssc-btn .ssc-dot{left:36px}\
  .ssc-panel{left:0;right:0;bottom:0;width:100%;height:100%;height:100dvh;border-radius:0}\
+ .ssc-foot{padding-bottom:calc(58px + env(safe-area-inset-bottom))}\
 }\
 @media (prefers-reduced-motion:reduce){.ssc-panel{animation:none}.ssc-typing i{animation:none;opacity:.8}.ssc-btn{transition:none}}";
 
@@ -86,7 +89,7 @@
   btn.setAttribute('aria-controls', 'ssc-panel');
   btn.innerHTML = ICON_CHAT + '<span class="ssc-label">Ask about your date</span><span class="ssc-dot" aria-hidden="true"></span>';
 
-  var panel = document.createElement('section');
+  var panel = document.createElement('div');
   panel.className = 'ssc-panel';
   panel.id = 'ssc-panel';
   panel.hidden = true;
